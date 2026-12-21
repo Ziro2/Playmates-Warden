@@ -1,0 +1,31 @@
+// ==UserScript==
+// @name         Playmates-Warden
+// @namespace    playmateswarden
+// @version      __VERSION__
+// @description  Anti-spam shield for Bondage Club: stops pose/chat/item spam (throne spam), merges my own flood of updates so the game doesn't rate-limit, breaks relog loops, with a per-player control panel.
+// @author       Ziro2
+// @homepageURL  https://github.com/Ziro2/Playmates-Warden
+// @supportURL   https://github.com/Ziro2/Playmates-Warden/issues
+// @updateURL    https://raw.githubusercontent.com/Ziro2/Playmates-Warden/main/dist/playmates-warden.user.js
+// @downloadURL  https://raw.githubusercontent.com/Ziro2/Playmates-Warden/main/dist/playmates-warden.user.js
+// @match        *://*.bondageprojects.elementfx.com/*
+// @match        *://bondageprojects.elementfx.com/*
+// @match        *://*.bondage-europe.com/*
+// @match        *://bondage-europe.com/*
+// @match        *://*.bondageprojects.com/*
+// @match        *://bondageprojects.com/*
+// @match        *://*.bondage-asia.com/*
+// @match        *://bondage-asia.com/*
+// @match        *://*.bondageeurope.com/*
+// @match        *://bondageeurope.com/*
+// @grant        none
+// @run-at       document-end
+// ==/UserScript==
+//
+// WHAT IT HOOKS (through the game's mod SDK, window.bcModSdk, when present; otherwise by wrapping the global function)
+//  • INCOMING: ChatRoomMessage, ChatRoomSyncPose, ChatRoomSyncExpression, ChatRoomSyncItem: counted per player; spam from throttled/blocked players is dropped.
+//  • OUTGOING: ServerSend: pose/item/expression/character updates from you are merged (latest wins) so a flood can't trip the server's rate limit.
+//  • RELOG LOOP: ServerDisconnect, ServerHandleRelog, ServerRoomJoin: repeated disconnects delay the automatic rejoin (backoff) and switch on safe mode.
+//  Nothing is changed for players you set to "allow". Hidden messages (other add-ons' traffic) are never touched.
+//
+// BUILT FILE: don't edit this. The source is the ES modules in src/ at https://github.com/Ziro2/Playmates-Warden (npm run build).
