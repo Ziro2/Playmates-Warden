@@ -1,0 +1,29 @@
+{
+  "name": "playmates-warden",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Playmates-Warden: anti-spam / anti-exploit shield add-on for Bondage Club (throne pose spam, rate-limit and relog loops).",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "watch": "node tools/build.mjs --watch",
+    "test": "node tests/limiter.mjs && node tests/escalate.mjs && node tools/build.mjs && node tests/hooks.mjs",
+    "check": "node tools/build.mjs && node --check dist/playmates-warden.user.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ziro2/Playmates-Warden.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ziro2/Playmates-Warden/issues"
+  },
+  "homepage": "https://github.com/Ziro2/Playmates-Warden#readme",
+  "author": "Ziro2",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
