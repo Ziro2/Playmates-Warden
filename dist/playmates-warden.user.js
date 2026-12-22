@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Playmates-Warden
 // @namespace    playmateswarden
-// @version      0.3.0
+// @version      0.3.1
 // @description  Anti-spam shield for Bondage Club: stops pose/chat/item spam (throne spam), merges my own flood of updates so the game doesn't rate-limit, breaks relog loops, with a per-player control panel.
 // @author       Ziro2
 // @homepageURL  https://github.com/Ziro2/Playmates-Warden
@@ -33,7 +33,7 @@
 (() => {
   // src/core/00-core.js
   var W = window;
-  var VERSION = "0.3.0";
+  var VERSION = "0.3.1";
   var DUPLICATE = !!W.__playmatesWarden;
   if (!DUPLICATE) W.__playmatesWarden = VERSION;
   var KEY = "PlaymatesWarden";
@@ -48,7 +48,7 @@
     // what happens to players you haven't set a rule for
     windowSec: 10,
     // counting window for the limits below
-    limits: { pose: 8, expr: 20, chat: 12, activity: 10, action: 10, item: 10 },
+    limits: { pose: 8, expr: 20, chat: 12, activity: 10, item: 10 },
     // max per window, per player, per kind
     cooldownSec: 30,
     // how long a tripped player stays throttled
@@ -390,7 +390,7 @@
       try {
         const d = args[0];
         if (d && notMe(d.Sender)) {
-          const kind = CHAT.has(d.Type) ? "chat" : d.Type === "Activity" ? "activity" : d.Type === "Action" ? "action" : null;
+          const kind = CHAT.has(d.Type) ? "chat" : d.Type === "Activity" ? "activity" : null;
           if (kind && guard.inbound(kind, d.Sender, true).action === "drop") return;
         }
       } catch (e) {
@@ -634,7 +634,6 @@
       ${num("limits.expr", "Expression changes", settings.limits.expr)}
       ${num("limits.chat", "Chat / emotes", settings.limits.chat)}
       ${num("limits.activity", "Activities", settings.limits.activity)}
-      ${num("limits.action", "Action messages", settings.limits.action)}
       ${num("limits.item", "Item changes", settings.limits.item)}
       ${num("windowSec", "Counting window (s)", settings.windowSec)}
       ${num("cooldownSec", "Cooldown (s)", settings.cooldownSec)}

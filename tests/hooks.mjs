@@ -87,10 +87,18 @@ await test("chat flood is dropped; spam from one player does not affect another"
   assert.equal(game.chat.length, 13);
 });
 
-await test("action/activity spam is limited too", () => {
+await test("activity spam is limited too", () => {
   reset();
-  for (let i = 0; i < 40; i++) ChatRoomMessage({ Type: "Action", Sender: 123, Content: "Pose" });
+  for (let i = 0; i < 40; i++) ChatRoomMessage({ Type: "Activity", Sender: 123, Content: "ActivityOrgasm" });
   assert.equal(game.chat.length, 10);
+});
+
+await test('"Action"-type messages (room joins/leaves and other system narration) are NEVER dropped, even for a blocked player', () => {
+  reset();
+  st.setRule(123, "block", "Spammer");
+  for (let i = 0; i < 40; i++) ChatRoomMessage({ Type: "Action", Sender: 123, Content: "ServerEnter" });
+  assert.equal(game.chat.length, 40);
+  st.setRule(123, "default");
 });
 
 await test("block drops all chat; item syncs only dropped when switched on", () => {

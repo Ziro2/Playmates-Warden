@@ -97,7 +97,6 @@ export function buildUI({ guard, coalescer }) {
       ${num("limits.expr", "Expression changes", settings.limits.expr)}
       ${num("limits.chat", "Chat / emotes", settings.limits.chat)}
       ${num("limits.activity", "Activities", settings.limits.activity)}
-      ${num("limits.action", "Action messages", settings.limits.action)}
       ${num("limits.item", "Item changes", settings.limits.item)}
       ${num("windowSec", "Counting window (s)", settings.windowSec)}
       ${num("cooldownSec", "Cooldown (s)", settings.cooldownSec)}

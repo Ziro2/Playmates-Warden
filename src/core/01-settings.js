@@ -6,7 +6,7 @@ const RULES = ["allow", "watch", "throttle", "block"];
 const DEFAULTS = {
   defaultRule: "throttle",   // what happens to players you haven't set a rule for
   windowSec: 10,             // counting window for the limits below
-  limits: { pose: 8, expr: 20, chat: 12, activity: 10, action: 10, item: 10 },   // max per window, per player, per kind
+  limits: { pose: 8, expr: 20, chat: 12, activity: 10, item: 10 },   // max per window, per player, per kind
   cooldownSec: 30,           // how long a tripped player stays throttled
   dropItemSyncs: false,      // also drop item/pose syncs from throttled players that target you (can desync, so off)
   outbound: true,            // coalesce my own spammy pose/item/expression updates so my game can't flood the server
