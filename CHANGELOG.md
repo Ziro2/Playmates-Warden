@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+- **Bugfix: join/leave messages (and other game narration) were being eaten.** v0.3.0 treated the game's `"Action"`-type chat messages as throttleable spam. In Bondage Club, `"Action"` is the narrative/system channel — room joins and leaves, item-use narration, orgasm announcements, etc. all arrive on it — not player-authored spam text, and confirmed by reading bnb-playmates' own hook code, which never touches it either. That also meant the default "throttle" rule could silently start eating a player's join/leave notices (and anything else narrated through that channel) the moment their *ordinary* play ticked over the limit, while doing nothing about the actual throne-pose-spam loop, which arrives through the pose-sync hook, not as `"Action"` text. `"Action"` messages are now never dropped, by any rule, including "block". Only genuinely player-authored chat/emote/whisper text (and pose/expression/item syncs) are throttled.
+- Removed the now-meaningless "action messages" limit from the Guard tab and settings.
+
 ## 0.3.0
 - **Auto-block.** A player who keeps tripping the "throttle" limit (default: 3 trips in 5 minutes) is automatically promoted to an explicit "block" rule, so a repeat offender gets blacklisted without you having to notice and do it yourself. Only counts "throttle" trips, never overrides a rule you set yourself, and is on by default (Guard tab: trip count, window, on/off).
 

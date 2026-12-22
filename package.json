@@ -1,6 +1,6 @@
 {
   "name": "playmates-warden",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Playmates-Warden: anti-spam / anti-exploit shield add-on for Bondage Club (throne pose spam, rate-limit and relog loops).",
   "type": "module",
